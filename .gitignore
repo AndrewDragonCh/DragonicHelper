@@ -2,3 +2,4 @@
 node_modules/
 tokens.json
 .vscode
+.DS_STORE

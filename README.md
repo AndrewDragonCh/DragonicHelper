@@ -3,13 +3,13 @@
 To install dependencies:
 
 ```bash
-deno i
+pnpm i
 ```
 
 To run:
 
 ```bash
-deno run start
+pnpm run start
 ```
 
 ## Linting and Formatting

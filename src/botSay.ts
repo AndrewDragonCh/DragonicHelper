@@ -1,4 +1,5 @@
 import type { ApiClient } from "@twurple/api";
+import console from "node:console";
 
 let apiClient: ApiClient;
 let botUserId: string;

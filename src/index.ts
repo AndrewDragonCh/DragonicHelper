@@ -5,8 +5,11 @@ import { ChatClient } from "@twurple/chat";
 import { botSay, initBotSay } from "./botSay.ts";
 import { findCommand } from "./commands.ts";
 import console from "node:console";
+import fs from 'node:fs';
 
-const tokenData = JSON.parse(await Deno.readTextFile("./tokens.json"));
+process.loadEnvFile()
+
+const tokenData = JSON.parse(fs.readFileSync("./tokens.json", 'utf8'))
 
 const clientId = process.env.TWITCH_CLIENT_ID!;
 const clientSecret = process.env.TWITCH_CLIENT_SECRET!;
@@ -38,12 +41,11 @@ const authProvider = new RefreshingAuthProvider({
   clientSecret,
 });
 
-authProvider.onRefresh(
-  async (_userId, newTokenData) =>
-    await Deno.writeTextFile(
-      `./tokens.json`,
-      JSON.stringify(newTokenData, null, 4),
-    ),
+authProvider.onRefresh((_userId, newTokenData) =>
+  fs.writeFileSync(
+    `./tokens.json`,
+    JSON.stringify(newTokenData, null, 4)
+  ),
 );
 
 await authProvider.addUserForToken(tokenData, [
