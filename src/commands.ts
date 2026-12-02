@@ -29,13 +29,13 @@ export const commands: Command[] = [
   {
     name: "keyboard",
     trigger: ["keyboard", "kb"],
-    response: "Asus ROG Strix Scope II 96",
+    response: "ASUS ROG Azoth 96 HE",
   },
   {
     name: "monitor",
     trigger: ["monitor", "display"],
     response:
-      "Main is a Dell Alienware AW3225QF 4k 240hz. Second is an Acer XF273 S 1080p 165hz. Third is a generic Dell 1080p 60hz mounted vertically.",
+      'Main is a Dell Alienware AW3225QF 32" 4k 240hz. Second is an MSI PRO MAX 271QPX14G 27" 1440p 144hz. Third is a generic Dell 21" 1080p 60hz mounted vertically.',
   },
   {
     name: "mousepad",
